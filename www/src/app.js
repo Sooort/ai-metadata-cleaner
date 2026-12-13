@@ -1,4 +1,7 @@
+import { initAds, maybeShowInterstitialAfterDownload } from './ads.js';
 import { buildZip, cleanImageBytes } from './cleaner.js';
+
+initAds();
 
 const dropzone = document.getElementById('dropzone');
 const fileInput = document.getElementById('file-input');
@@ -56,6 +59,7 @@ function triggerDownload(blob, filename) {
           blob.type || 'application/octet-stream'
         );
         showStatus(`Saved to ${savedPath}`, 'success');
+        maybeShowInterstitialAfterDownload();
       } catch (err) {
         showStatus(
           `Save failed: ${err instanceof Error ? err.message : String(err)}`,

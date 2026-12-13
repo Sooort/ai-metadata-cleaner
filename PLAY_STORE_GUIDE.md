@@ -57,15 +57,23 @@ base64 -w 0 upload-keystore.jks > keystore.b64.txt
 
 ---
 
-## Step 4: Google Play Console Checklist
+## Step 4: AdMob Production IDs Set Karein (Play Store Launch Se Pehle)
+Abhi build me **Google Test AdMob IDs** (`isTesting: true`) lage hain. Real earnings ke liye `https://admob.google.com/` par app banakar GitHub Repository Secrets me ye 3 secrets add karein (aur workflow dobara chalayein):
+- `ADMOB_APP_ID` (`ca-app-pub-...~...`)
+- `ADMOB_BANNER_ID` (`ca-app-pub-.../...`)
+- `ADMOB_INTERSTITIAL_ID` (`ca-app-pub-.../...`)
+
+---
+
+## Step 5: Google Play Console Checklist
 - **App Name:** AI Metadata Cleaner
 - **Package ID:** `com.aimetadatacleaner.app` (defined in `capacitor.config.json`)
 - **App Icon (512×512 PNG):** [play-store-assets/icon-512.png](play-store-assets/icon-512.png) ready hai.
-- **Feature Graphic (1024×500 PNG/JPG):** Play Store Console listing ke liye 1024×500 banner image upload karein.
+- **Feature Graphic (1024×500 PNG/JPG):** [play-store-assets/feature-graphic-1024x500.png](play-store-assets/feature-graphic-1024x500.png) ready hai.
 - **Screenshots:** Phone par `app-debug.apk` install karke 2–4 clean screenshots lein (upload screen + cleaned metadata report).
-- **Data Safety:**
-  - Does your app collect or share any user data? **No**
-  - All processing is local/on-device (`100% client-side`), no analytics/ads SDKs included.
+- **Ads Declaration:** **Yes, my app contains ads** (Google AdMob).
+- **Advertising ID:** Declare **Yes** (used for Advertising / Marketing via Google AdMob).
+- **Data Safety:** Images 100% locally process hoti hain (no user image uploads); Google AdMob SDK ke liye Device or other IDs (Advertising) declare karein.
 - **App Access:** All functionality is available without login/account.
 - **Target API Level:** Capacitor 7 targets **Android 15 (API 35)** by default.
 - **Release:** Testing / Production track me `app-release.aab` upload karein (Note: naye personal Google Play Developer accounts ke liye production se pehle 12–20 testers ke sath Closed Testing mandatory hoti hai).

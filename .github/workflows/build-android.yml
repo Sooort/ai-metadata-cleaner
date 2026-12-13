@@ -36,11 +36,16 @@ jobs:
         run: pnpm install --no-frozen-lockfile
 
       - name: Generate Capacitor Android project
+        env:
+          ADMOB_APP_ID: ${{ secrets.ADMOB_APP_ID }}
+          ADMOB_BANNER_ID: ${{ secrets.ADMOB_BANNER_ID }}
+          ADMOB_INTERSTITIAL_ID: ${{ secrets.ADMOB_INTERSTITIAL_ID }}
         run: |
           npx cap add android
           cp android-template/MainActivity.java android/app/src/main/java/com/aimetadatacleaner/app/MainActivity.java
           cp -r android-template/res/* android/app/src/main/res/
           sed -i "s/versionCode 1/versionCode ${{ github.run_number }}/" android/app/build.gradle
+          node scripts/configure-admob.mjs
           npx cap sync android
 
       - name: Build Debug APK
