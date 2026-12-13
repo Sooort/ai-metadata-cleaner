@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Metadata Cleaner — Lossless Client-Side Image Scrubber</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </div>
+        <div>
+          <span class="brand-title">AI Metadata Cleaner</span>
+          <span class="brand-tag">Lossless Binary Scrubber</span>
+        </div>
+      </div>
+
+      <div class="trust-pills">
+        <span class="pill pill-green">100% Client-Side</span>
+        <span class="pill pill-cyan">0% Quality Loss</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="hero">
+      <h1>Remove AI &amp; EXIF Metadata <span class="gradient-text">Without Losing Quality</span></h1>
+      <p class="hero-sub">
+        Strips <strong>C2PA Content Credentials</strong>, <strong>AI prompts/workflows</strong>, <strong>XMP</strong>,
+        <strong>EXIF</strong>, <strong>GPS</strong>, and embedded comments directly from the binary container.
+        Your image pixels are never re-encoded or compressed — everything stays on your device.
+      </p>
+    </section>
+
+    <section class="dropzone-section">
+      <input id="file-input" class="sr-only-input" type="file" accept="image/*" multiple />
+      <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Upload or drop PNG, JPEG, or WebP images">
+        <div class="dropzone-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="17 8 12 3 7 8"/>
+            <line x1="12" y1="3" x2="12" y2="15"/>
+          </svg>
+        </div>
+        <p class="dropzone-title">Drop AI images here, tap to browse, or paste (Ctrl+V)</p>
+        <p class="dropzone-hint">Supports <strong>PNG</strong>, <strong>JPEG</strong>, and <strong>WebP</strong> &bull; Batch processing supported &bull; Zero server uploads</p>
+        <label id="browse-btn" for="file-input" class="btn btn-primary">Select Images</label>
+      </div>
+    </section>
+
+    <div id="status-banner" class="status-banner hidden" role="status" aria-live="polite"></div>
+
+    <section id="results-section" class="results-section hidden">
+      <div class="results-toolbar">
+        <div class="summary-stats" id="summary-stats"></div>
+        <div class="toolbar-actions">
+          <button id="download-zip-btn" type="button" class="btn btn-primary hidden">
+            Download All (ZIP)
+          </button>
+          <button id="clear-all-btn" type="button" class="btn btn-ghost">
+            Clear All
+          </button>
+        </div>
+      </div>
+
+      <div id="file-list" class="file-list"></div>
+    </section>
+
+    <section class="info-grid">
+      <article class="info-card">
+        <h3>True Lossless Cleaning</h3>
+        <p>
+          Unlike canvas-based tools that re-encode your image and degrade sharpness, this tool parses raw
+          <strong>PNG chunks</strong>, <strong>JPEG APP/COM segments</strong>, and <strong>WebP RIFF chunks</strong>,
+          copying pixel bitstreams and color profiles byte-for-byte.
+        </p>
+      </article>
+      <article class="info-card">
+        <h3>What Gets Stripped</h3>
+        <ul>
+          <li><strong>PNG:</strong> <code>caBX</code> (C2PA), <code>tEXt</code>/<code>zTXt</code>/<code>iTXt</code> (SD/ComfyUI prompts, XMP), <code>eXIf</code>, <code>tIME</code></li>
+          <li><strong>JPEG:</strong> <code>APP1</code> (EXIF/GPS/XMP), <code>APP11</code> (C2PA/JUMBF), <code>APP13</code> (IPTC), <code>COM</code>, non-ICC <code>APP2</code></li>
+          <li><strong>WebP:</strong> <code>EXIF</code>, <code>XMP </code>, <code>C2PA</code>/<code>JUMB</code> chunks + <code>VP8X</code> flag cleanup</li>
+        </ul>
+      </article>
+      <article class="info-card">
+        <h3>What Stays Intact</h3>
+        <p>
+          Image resolution, DCT scan data, PNG <code>IDAT</code> &amp; alpha transparency, ICC color profiles,
+          and APNG/WebP animations remain untouched. Note: visible watermarks or pixel-level invisible marks
+          (like SynthID) live inside pixels and are not modified.
+        </p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Runs 100% locally on your device. No files ever leave your device. &bull; <a href="privacy-policy.html" style="color: #34d399; text-decoration: none;">Privacy Policy</a></p>
+    </div>
+  </footer>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>

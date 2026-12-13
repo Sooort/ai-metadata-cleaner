@@ -1,0 +1,10 @@
+{
+  "appId": "com.aimetadatacleaner.app",
+  "appName": "AI Metadata Cleaner",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#080c14"
+  }
+}

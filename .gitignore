@@ -1,0 +1,9 @@
+node_modules/
+android/
+.secrets/
+*.keystore
+*.jks
+*.b64.txt
+*.aab
+*.apk
+.DS_Store
